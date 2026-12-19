@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" fill="none">
+  <rect width="460" height="300" rx="22" fill="#FAF8F3" />
+  <!-- Grille architecturale subtile -->
+  <path d="M0 60 H460 M0 120 H460 M0 180 H460 M0 240 H460" stroke="#202522" stroke-opacity="0.06" />
+  <path d="M76 0 V300 M152 0 V300 M228 0 V300 M304 0 V300 M380 0 V300" stroke="#202522" stroke-opacity="0.06" />
+
+  <!-- Fiche usine arrière -->
+  <rect x="44" y="42" width="228" height="170" rx="18" fill="#FFFFFF" stroke="#202522" stroke-opacity="0.12" stroke-width="1.5" />
+  <rect x="64" y="64" width="66" height="66" rx="12" fill="#F4F0E8" stroke="#202522" stroke-opacity="0.1" />
+  <!-- Icône usine vectorielle -->
+  <path d="M78 114 V94 L90 86 V94 L102 86 V94 L116 86 V114 H78 Z" fill="#202522" />
+  <rect x="86" y="102" width="8" height="12" fill="#E76A38" />
+  <rect x="100" y="102" width="8" height="12" fill="#F4F0E8" />
+
+  <rect x="146" y="68" width="96" height="10" rx="5" fill="#202522" />
+  <rect x="146" y="88" width="70" height="8" rx="4" fill="#202522" fill-opacity="0.32" />
+  <rect x="146" y="106" width="82" height="8" rx="4" fill="#E76A38" fill-opacity="0.85" />
+
+  <rect x="64" y="148" width="188" height="44" rx="10" fill="#F4F0E8" />
+  <text x="80" y="168" fill="#202522" font-family="monospace" font-size="11" font-weight="600">GUANGZHOU · YIWU · SHENZHEN</text>
+  <text x="80" y="183" fill="#202522" fill-opacity="0.62" font-family="sans-serif" font-size="11">Fabricants audités en direct</text>
+
+  <!-- Loupe de sélection / filtrage -->
+  <g transform="translate(248, 92)">
+    <rect x="0" y="0" width="174" height="156" rx="20" fill="#202522" />
+    <circle cx="87" cy="64" r="34" fill="#F4F0E8" fill-opacity="0.08" stroke="#E76A38" stroke-width="4" />
+    <line x1="112" y1="88" x2="132" y2="108" stroke="#E76A38" stroke-width="6" stroke-linecap="round" />
+    <path d="M75 64 L84 73 L101 55" stroke="#F4F0E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="24" y="122" width="126" height="18" rx="9" fill="#E76A38" />
+    <text x="87" y="135" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="10" font-weight="600">MOQ · PRIX USINE</text>
+  </g>
+
+  <!-- Sticker autocollant contour blanc -->
+  <g transform="rotate(-5 110 245)">
+    <rect x="38" y="226" width="160" height="38" rx="19" fill="#FFFFFF" stroke="#202522" stroke-opacity="0.14" stroke-width="2" />
+    <circle cx="60" cy="245" r="7" fill="#E76A38" />
+    <text x="76" y="249" fill="#202522" font-family="monospace" font-size="11.5" font-weight="600">0 INTERMÉDIAIRE</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="none">
+  <defs>
+    <linearGradient id="cs-bg" x1="0" y1="0" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B302D" />
+      <stop offset="100%" stop-color="#171B19" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="250" fill="url(#cs-bg)" />
+  <circle cx="164" cy="52" r="70" fill="#E76A38" fill-opacity="0.22" />
+
+  <!-- Dossier de suivi en 4 étapes -->
+  <g transform="translate(22, 26)">
+    <rect width="156" height="198" rx="18" fill="#FAF8F3" />
+    <rect x="14" y="14" width="128" height="24" rx="8" fill="#202522" />
+    <circle cx="27" cy="26" r="4" fill="#E76A38" />
+    <rect x="37" y="23.5" width="56" height="5" rx="2.5" fill="#FAF8F3" />
+    <rect x="108" y="21" width="24" height="10" rx="5" fill="#E76A38" />
+
+    <!-- Rail -->
+    <line x1="32" y1="58" x2="32" y2="174" stroke="#202522" stroke-opacity="0.15" stroke-width="2.5" />
+    <line x1="32" y1="58" x2="32" y2="136" stroke="#E76A38" stroke-width="2.5" />
+
+    <!-- Étape 1 -->
+    <circle cx="32" cy="58" r="8" fill="#E76A38" />
+    <path d="M28.5 58L31 60.5L35.5 55.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="48" y="48" width="94" height="20" rx="6" fill="#EFEAE0" />
+    <rect x="56" y="55" width="52" height="5" rx="2.5" fill="#202522" />
+
+    <!-- Étape 2 -->
+    <circle cx="32" cy="96" r="8" fill="#E76A38" />
+    <path d="M28.5 96L31 98.5L35.5 93.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="48" y="86" width="94" height="20" rx="6" fill="#EFEAE0" />
+    <rect x="56" y="93" width="64" height="5" rx="2.5" fill="#202522" />
+
+    <!-- Étape 3 active -->
+    <circle cx="32" cy="134" r="8" fill="#202522" stroke="#E76A38" stroke-width="2.5" />
+    <circle cx="32" cy="134" r="2.5" fill="#FFFFFF" />
+    <rect x="48" y="123" width="94" height="22" rx="6" fill="#FFFFFF" stroke="#E76A38" stroke-width="1.5" />
+    <rect x="56" y="131.5" width="70" height="5" rx="2.5" fill="#E76A38" />
+
+    <!-- Étape 4 -->
+    <circle cx="32" cy="172" r="7.5" fill="#FAF8F3" stroke="#202522" stroke-opacity="0.3" stroke-width="2" />
+    <rect x="48" y="162" width="94" height="20" rx="6" fill="#FAF8F3" stroke="#202522" stroke-opacity="0.18" stroke-dasharray="3 3" />
+    <rect x="56" y="169.5" width="48" height="5" rx="2.5" fill="#202522" fill-opacity="0.35" />
+  </g>
+</svg>

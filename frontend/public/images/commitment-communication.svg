@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="none">
+  <defs>
+    <linearGradient id="cc-bg" x1="0" y1="0" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A362C" />
+      <stop offset="100%" stop-color="#202522" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="250" fill="url(#cc-bg)" />
+  <circle cx="34" cy="48" r="68" fill="#E76A38" fill-opacity="0.26" />
+
+  <!-- Interface de communication claire -->
+  <g transform="translate(22, 32)">
+    <rect width="156" height="186" rx="18" fill="#FAF8F3" />
+    <circle cx="28" cy="26" r="10" fill="#202522" />
+    <circle cx="28" cy="23.5" r="3" fill="#FAF8F3" />
+    <path d="M22 31.5C23.2 29 25.3 28 28 28C30.7 28 32.8 29 34 31.5" stroke="#FAF8F3" stroke-width="1.4" stroke-linecap="round" />
+    <rect x="44" y="20" width="58" height="5" rx="2.5" fill="#202522" />
+    <rect x="44" y="29" width="38" height="4" rx="2" fill="#E76A38" />
+    <line x1="14" y1="45" x2="142" y2="45" stroke="#202522" stroke-opacity="0.12" />
+
+    <!-- Message 1 -->
+    <rect x="14" y="57" width="108" height="32" rx="10" fill="#EAE4D8" />
+    <circle cx="27" cy="70" r="4.5" fill="#202522" />
+    <rect x="37" y="67.5" width="66" height="5" rx="2.5" fill="#202522" />
+    <rect x="37" y="76" width="48" height="4" rx="2" fill="#202522" fill-opacity="0.35" />
+
+    <!-- Message 2 terracotta -->
+    <rect x="34" y="99" width="108" height="34" rx="10" fill="#E76A38" />
+    <rect x="46" y="109" width="68" height="5" rx="2.5" fill="#FFFFFF" />
+    <rect x="46" y="118" width="52" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.78" />
+
+    <!-- Message 3 -->
+    <rect x="14" y="143" width="124" height="30" rx="10" fill="#202522" />
+    <rect x="24" y="152" width="10" height="10" rx="3" fill="#E76A38" />
+    <rect x="40" y="152" width="76" height="5" rx="2.5" fill="#FAF8F3" />
+    <rect x="40" y="161" width="50" height="4" rx="2" fill="#FAF8F3" fill-opacity="0.55" />
+  </g>
+
+  <!-- Pastille -->
+  <circle cx="170" cy="30" r="12" fill="#E76A38" stroke="#FAF8F3" stroke-width="3" />
+</svg>

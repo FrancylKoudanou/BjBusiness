@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Couleurs officielles BJ Business */
+  --bj-bg-ivory: #f4f0e8;
+  --bj-bg-ivory-soft: #faf8f3;
+  --bj-bg-ivory-muted: #e7e1d4;
+  --bj-ink-noir: #202522;
+  --bj-ink-noir-muted: rgba(32, 37, 34, 0.62);
+  --bj-accent-terracotta: #e76a38;
+  --bj-accent-terracotta-hover: #d35928;
+  --bj-accent-terracotta-soft: rgba(231, 106, 56, 0.12);
+  --bj-surface-white: #ffffff;
+  --bj-surface-dark: #181c1a;
+  --bj-line-subtle: rgba(32, 37, 34, 0.12);
+  --bj-line-strong: rgba(32, 37, 34, 0.24);
+
+  /* Polices */
+  --bj-font-display: "Sora", "Manrope", system-ui, sans-serif;
+  --bj-font-sans: "Inter", system-ui, sans-serif;
+  --bj-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Rayons et ombres */
+  --bj-radius-card: 24px;
+  --bj-radius-panel: 28px;
+  --bj-radius-pill: 9999px;
+  --bj-shadow-card: 0 0 0 1px rgba(32, 37, 34, 0.08), 0 22px 44px -22px rgba(32, 37, 34, 0.2);
+  --bj-shadow-sticker: 0 10px 22px -10px rgba(32, 37, 34, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bj-bg-ivory);
+    color: var(--bj-ink-noir);
+    font-family: var(--bj-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bj-bg-ivory);
+    color: var(--bj-ink-noir);
+    font-family: var(--bj-font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--bj-accent-terracotta);
+    color: var(--bj-surface-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bj-accent-terracotta);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .bj-page {
+    @apply min-h-screen bg-ivory text-noir font-sans;
+  }
+
+  .bj-container {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Hiérarchie typographique */
+  .bj-eyebrow {
+    font-family: var(--bj-font-mono);
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-noir/70;
+  }
+
+  .bj-display-xl {
+    font-family: var(--bj-font-display);
+    @apply text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.035em] leading-[1.06] text-noir;
+  }
+
+  .bj-display-lg {
+    font-family: var(--bj-font-display);
+    @apply text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] leading-[1.12] text-noir;
+  }
+
+  .bj-heading-md {
+    font-family: var(--bj-font-display);
+    @apply text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-[1.2] text-noir;
+  }
+
+  .bj-body {
+    font-family: var(--bj-font-sans);
+    @apply text-[16px] leading-[1.65] text-noir;
+  }
+
+  .bj-body-muted {
+    font-family: var(--bj-font-sans);
+    color: var(--bj-ink-noir-muted);
+    @apply text-[15.5px] leading-[1.65];
+  }
+
+  .bj-mono {
+    font-family: var(--bj-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bj-mono-tag {
+    font-family: var(--bj-font-mono);
+    font-variant-numeric: tabular-nums;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-noir/15 bg-white/80 px-3 py-1 text-[11.5px] font-medium tracking-[0.04em] text-noir;
+  }
+
+  /* Surfaces & cartes */
+  .bj-card {
+    background-color: var(--bj-surface-white);
+    border-radius: var(--bj-radius-card);
+    box-shadow: var(--bj-shadow-card);
+  }
+
+  .bj-card-dark {
+    background-color: var(--bj-ink-noir);
+    color: var(--bj-bg-ivory);
+    border-radius: var(--bj-radius-card);
+    box-shadow: 0 24px 48px -20px rgba(20, 24, 22, 0.45);
+  }
+
+  /* Boutons réutilisables */
+  .bj-btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 h-12 text-[15px] font-medium tracking-[-0.015em] transition-all duration-200 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .bj-btn-accent {
+    background-color: var(--bj-accent-terracotta);
+    color: var(--bj-surface-white);
+    box-shadow: 0 12px 26px -12px rgba(231, 106, 56, 0.72);
+  }
+
+  .bj-btn-accent:hover:not(:disabled) {
+    background-color: var(--bj-accent-terracotta-hover);
+    transform: translateY(-1px);
+  }
+
+  .bj-btn-dark {
+    background-color: var(--bj-ink-noir);
+    color: var(--bj-surface-white);
+    box-shadow: 0 12px 26px -14px rgba(32, 37, 34, 0.55);
+  }
+
+  .bj-btn-dark:hover:not(:disabled) {
+    background-color: #161a18;
+    transform: translateY(-1px);
+  }
+
+  .bj-btn-white {
+    background-color: var(--bj-surface-white);
+    color: var(--bj-ink-noir);
+    box-shadow: inset 0 0 0 1px rgba(32, 37, 34, 0.16);
+  }
+
+  .bj-btn-white:hover:not(:disabled) {
+    background-color: var(--bj-bg-ivory-soft);
+    box-shadow: inset 0 0 0 1px rgba(32, 37, 34, 0.34);
+  }
+
+  .bj-btn-outline {
+    background-color: transparent;
+    color: var(--bj-ink-noir);
+    box-shadow: inset 0 0 0 1px rgba(32, 37, 34, 0.22);
+  }
+
+  .bj-btn-outline:hover:not(:disabled) {
+    background-color: rgba(32, 37, 34, 0.06);
+  }
+
+  /* Pilules de filtre (style page secondaire) */
+  .bj-pill {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-[13.5px] font-medium transition-all duration-200 cursor-pointer;
+    border: 1px solid rgba(32, 37, 34, 0.16);
+    color: rgba(32, 37, 34, 0.72);
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .bj-pill:hover {
+    border-color: rgba(32, 37, 34, 0.38);
+    color: var(--bj-ink-noir);
+  }
+
+  .bj-pill-active {
+    background-color: var(--bj-ink-noir);
+    border-color: var(--bj-ink-noir);
+    color: var(--bj-surface-white);
+  }
+
+  .bj-pill-active:hover {
+    color: var(--bj-surface-white);
+  }
+
+  /* Autocollants vectoriels (stickers, sans emoji) */
+  .bj-sticker {
+    @apply inline-flex items-center gap-2 rounded-2xl border-[2.5px] border-white bg-ivory-soft px-3 py-1.5 text-[12px] font-medium text-noir;
+    box-shadow: var(--bj-shadow-sticker);
+  }
+
+  /* Barre de navigation flottante en verre sombre translucide */
+  .bj-dock-glass {
+    background: rgba(32, 37, 34, 0.88);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 22px 48px -12px rgba(15, 18, 16, 0.46),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .bj-dock-glass-scrolled {
+    background: rgba(24, 28, 26, 0.74);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

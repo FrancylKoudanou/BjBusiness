@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="none">
+  <defs>
+    <linearGradient id="ca-bg" x1="0" y1="0" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E76A38" />
+      <stop offset="100%" stop-color="#B9471E" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="250" fill="url(#ca-bg)" />
+  <circle cx="170" cy="30" r="76" fill="#FAF8F3" fill-opacity="0.1" />
+  <circle cx="24" cy="224" r="64" fill="#202522" fill-opacity="0.16" />
+
+  <!-- Chemins de sélection guidée -->
+  <path d="M56 80C94 80 86 126 124 126" stroke="#FAF8F3" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />
+  <path d="M56 80C82 80 90 178 124 178" stroke="#202522" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+
+  <!-- Carte besoin client -->
+  <g transform="translate(20, 44)">
+    <rect width="84" height="68" rx="14" fill="#202522" />
+    <circle cx="22" cy="24" r="9" fill="#E76A38" />
+    <circle cx="22" cy="21.5" r="3" fill="#FFFFFF" />
+    <path d="M16 30C17.2 27.2 19.3 26.2 22 26.2C24.7 26.2 26.8 27.2 28 30" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    <rect x="38" y="19" width="32" height="5" rx="2.5" fill="#FAF8F3" />
+    <rect x="38" y="28" width="22" height="4" rx="2" fill="#FAF8F3" fill-opacity="0.5" />
+    <rect x="14" y="45" width="56" height="6" rx="3" fill="#E76A38" />
+  </g>
+
+  <!-- Fournisseur retenu -->
+  <g transform="translate(92, 98)">
+    <rect x="3" y="5" width="88" height="60" rx="14" fill="#202522" fill-opacity="0.25" />
+    <rect width="88" height="60" rx="14" fill="#FAF8F3" />
+    <rect x="12" y="12" width="24" height="24" rx="7" fill="#E76A38" />
+    <path d="M17 29V20L21.5 17V20L26 17V20L30 17V29H17Z" fill="#FFFFFF" />
+    <rect x="42" y="15" width="34" height="5" rx="2.5" fill="#202522" />
+    <rect x="42" y="24" width="24" height="4" rx="2" fill="#202522" fill-opacity="0.4" />
+    <rect x="12" y="42" width="64" height="8" rx="4" fill="#202522" />
+  </g>
+
+  <!-- Piste alternative -->
+  <g transform="translate(96, 170)">
+    <rect width="82" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.9" />
+    <circle cx="22" cy="24" r="9" fill="#202522" fill-opacity="0.12" />
+    <circle cx="22" cy="24" r="4.5" stroke="#202522" stroke-width="1.8" />
+    <rect x="38" y="17" width="32" height="5" rx="2.5" fill="#202522" />
+    <rect x="38" y="26" width="22" height="4" rx="2" fill="#202522" fill-opacity="0.35" />
+  </g>
+</svg>

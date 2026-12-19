@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <linearGradient id="tp-bg" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E76A38" />
+      <stop offset="100%" stop-color="#C95224" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#tp-bg)" />
+  <path d="M0 156 Q80 144 160 156 T320 156 V200 H0 Z" fill="#202522" />
+  <!-- Conteneurs empilés -->
+  <rect x="36" y="106" width="84" height="44" rx="5" fill="#F4F0E8" />
+  <rect x="128" y="106" width="84" height="44" rx="5" fill="#202522" stroke="#F4F0E8" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="78" y="60" width="84" height="42" rx="5" fill="#FAF8F3" />
+  <path d="M54 114 V142 M72 114 V142 M90 114 V142 M108 114 V142" stroke="#E76A38" stroke-width="2" stroke-linecap="round" />
+  <path d="M96 68 V94 M114 68 V94 M132 68 V94 M150 68 V94" stroke="#202522" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" />
+  <!-- Grue portuaire -->
+  <path d="M248 156 V36 H162 L248 64" stroke="#F4F0E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="186" y1="36" x2="186" y2="76" stroke="#F4F0E8" stroke-width="2" stroke-dasharray="4 4" />
+</svg>
