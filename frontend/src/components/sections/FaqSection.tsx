@@ -12,43 +12,43 @@ const DEFAULT_ITEMS: FaqItem[] = [
     id: "sourcing-fonctionnement",
     question: "Comment fonctionne le sourcing ?",
     answer:
-      "Vous décrivez votre besoin (produit, photo, lien, quantité estimée et destination) sur la page Sourcing ou via une demande de devis. Nous identifions les usines adaptées en Chine, comparons les propositions et vérifions les échantillons. Une fois validée, nous gérons directement votre commande auprès du fournisseur, contrôlons la marchandise en entrepôt et organisons l’expédition jusqu’à votre port. Si vous avez déjà acheté vos articles, vous pouvez aussi passer par notre option Logistique uniquement pour le contrôle et l’envoi.",
+      "Selon votre besoin, vous ouvrez un dossier en groupage catalogue (0 FCFA de caution), en sourcing sur mesure / création de marque OEM-ODM (avec une caution unique de 15 000 FCFA déductible si vous achetez, ou remboursée si nous ne trouvons pas votre produit), ou en transit seul si vous avez déjà payé votre fournisseur (0 FCFA de caution). Aucune commande n’est engagée sans devis accepté et contrat signé.",
   },
   {
     id: "produit-hors-catalogue",
     question: "Puis-je demander un produit qui ne figure pas dans le catalogue ?",
     answer:
-      "Oui, absolument. La Marketplace étant en cours de préparation, l’essentiel de notre accompagnement repose sur le sourcing sur mesure. À partir d’une simple photo, d’une fiche technique, d’un lien (Alibaba, 1688, Made-in-China) ou d’un cahier des charges OEM/marque blanche, nous recherchons le bon fabricant et gérons la commande.",
+      "Oui, tout à fait. Nos groupages couvrent notamment les instruments de musique & sonorisation, l’électronique, la mode, l’électroménager, la beauté et les équipements pro, mais notre service de sourcing sur mesure recherche n’importe quel article à partir d’une photo, d’un lien (1688, Alibaba) ou d’un cahier des charges OEM / ODM.",
   },
   {
     id: "trouver-fournisseur-chine",
     question: "Comment trouver un fournisseur en Chine ?",
     answer:
-      "Nos équipes ancrées dans les grands bassins industriels chinois (Guangzhou, Yiwu, Shenzhen, Ningbo, Foshan) ciblent directement les fabricants réels plutôt que des intermédiaires. Nous vérifions les usines, négocions les quantités minimales (MOQ) et réalisons des contrôles qualité physiques avant le départ de l’entrepôt.",
+      "Nos équipes identifient directement les usines adaptées à votre produit, négocient les tarifs et MOQ, puis effectuent le contrôle sur les points convenus (quantité, aspect, photos/vidéos en entrepôt). Toute validation d’échantillon reste soumise à votre accord écrit sous 72 heures : votre silence ne vaut jamais validation.",
   },
   {
     id: "pays-africains-desservis",
-    question: "Quels sont les pays africains desservis ?",
+    question: "Quels sont les pays africains desservis et quels sont les délais ?",
     answer:
-      "Nous assurons des liaisons maritimes et aériennes régulières vers le Togo (Port de Lomé), la Côte d’Ivoire (Port d’Abidjan), le Sénégal (Port de Dakar), le Bénin (Port de Cotonou) et le Cameroun (Port de Douala), ainsi que d’autres pays d’Afrique de l’Ouest et d’Afrique centrale sur demande.",
+      "BJ BUSINESS est basé au Bénin (Togba, Ouega-Tokpa, Abomey-Calavi / Cotonou) et accompagne les livraisons vers le Togo, la Côte d’Ivoire, le Sénégal, le Cameroun et l’Afrique de l’Ouest et Centrale. Les délais indicatifs sont de 15 à 30 jours en aérien et de 60 à 90 jours en maritime, calculés à compter du jour d’expédition par le transitaire.",
   },
   {
     id: "calcul-frais",
-    question: "Comment sont calculés les frais d'approvisionnement ?",
+    question: "Comment sont calculés les frais d'approvisionnement et les commissions ?",
     answer:
-      "Notre tarification est transparente dès le devis : elle réunit le prix direct usine, le coût du fret (maritime ou aérien selon le volume, le poids et l’urgence) et une commission fixe de 1 % par article commandé, sans frais cachés. Lorsque vous nous confiez uniquement l’expédition d’une marchandise déjà achetée chez un fournisseur, seuls les frais de logistique et de transport s’appliquent.",
+      "Notre barème de sourcing (hors transport et douane) est dégressif : sur devis sous 100 000 FCFA ; 10 000 FCFA (forfait) de 100 000 à 250 000 FCFA ; 8 % de 250 001 à 500 000 FCFA ; 5 % de 500 001 à 2 000 000 FCFA ; 3 % (ou devis volume) au-delà de 2 000 000 FCFA. En fret aérien, le poids facturable est le maximum entre poids réel et poids volumétrique (L×l×H ÷ 6 000) ; en maritime, le volume est calculé en CBM avec un minimum de 0,10 CBM.",
   },
   {
     id: "suivi-demande",
-    question: "Puis-je suivre l'évolution de ma demande ?",
+    question: "Comment se passent le suivi et le paiement ?",
     answer:
-      "Oui. Chaque dossier suit des étapes définies : réception de la demande, recherche usine et cotation sous 24 à 48h ouvrées, validation d’échantillon ou inspection photo en entrepôt, préparation du colisage et suivi d’acheminement jusqu’à livraison, avec des points réguliers tout au long du parcours.",
+      "Aucun paiement par carte bancaire n’est traité sur le site : après signature électronique du contrat, les règlements sont finalisés sur WhatsApp (+229 01 51 38 77 89), par Mobile Money (MTN / Moov / Celtiis) ou en espèces, toujours avec un reçu officiel. Chaque dossier est suivi étape par étape jusqu’à l’arrivée et la mise à disposition.",
   },
   {
     id: "contacter-equipe",
     question: "Comment contacter l'équipe ?",
     answer:
-      "Vous pouvez joindre notre équipe directement via la page dédiée en cliquant sur « Nous contacter » dans la barre flottante en bas de l’écran ou ci-contre, ou déposer une demande de devis. Un conseiller sourcing vous répond sous 24 à 48h ouvrées par e-mail ou WhatsApp.",
+      "Vous pouvez utiliser la page « Nous contacter », écrire à contactbjbusiness229@gmail.com ou joindre nos lignes officielles (+229 01 51 38 77 89 et +229 01 64 88 46 87). En cas de réclamation, nous accusons réception sous 48 heures et apportons une réponse sous 15 jours.",
   },
 ];
 

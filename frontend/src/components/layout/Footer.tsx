@@ -77,7 +77,7 @@ export function Footer({ onNavigatePage, onNavigateSection }: FooterProps) {
       logo={<BjTagVariantLogo />}
       onLogoClick={() => onNavigatePage("home", "accueil")}
       brand={<BjPaperLogo />}
-      name="Sourcing direct Chine–Afrique"
+      name="La qualité à moindre coût · Chine–Afrique"
       sheet="#E76A38"
       paper="#FAF8F3"
       sheetInk="#FFFFFF"
@@ -86,7 +86,7 @@ export function Footer({ onNavigatePage, onNavigateSection }: FooterProps) {
       socials={[]}
       newsletter={null}
       status={{
-        label: "Sourcing direct usine · 1 % fixe",
+        label: "Sourcing · Groupages · OEM/ODM · Transit",
         onClick: () => onNavigatePage("sourcing", "sourcing-personnalise"),
       }}
       mark="BJ · 2026"
@@ -160,8 +160,8 @@ export function Footer({ onNavigatePage, onNavigateSection }: FooterProps) {
         label: "Nous contacter",
         onClick: () => onNavigatePage("contact", "contact"),
       }}
-      copyright={`© ${new Date().getFullYear()} BJ Business`}
-      credit="Commission fixe 1 % · Direct usine"
+      copyright={`© ${new Date().getFullYear()} BJ BUSINESS`}
+      credit="Aérien 15–30 j · Maritime 60–90 j"
       handle={{
         label: "Confidentialité",
         onClick: () => onNavigatePage("confidentialite"),

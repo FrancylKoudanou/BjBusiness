@@ -218,6 +218,17 @@
     -webkit-backdrop-filter: blur(22px) saturate(175%);
     border: 1px solid rgba(255, 255, 255, 0.16);
   }
+
+  /* Masque visuellement la barre de scroll sur les carrousels horizontaux mobiles */
+  .bj-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .bj-no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,6 +29,7 @@ const CSS = `
 .oh .abs{position:absolute}
 
 /* Titre principal — Sora / Manrope */
+.oh .head-stack{display:contents}
 .oh .h1{left:0;right:0;top:84px;text-align:center;font-family:var(--bj-font-display,"Sora","Manrope",sans-serif);color:var(--tx)}
 .oh .h1 span{display:block;font-size:84px;line-height:84px;letter-spacing:-.045em}
 .oh .h1 .l1{font-weight:600;color:#202522;animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .15s both}
@@ -137,7 +138,7 @@ const CSS = `
 @keyframes oh-facein{from{opacity:0}to{opacity:1}}
 @media (max-width:767px){
   .oh{
-    height:auto;
+    height:auto !important;
     min-height:100svh;
     display:flex;
     flex-direction:column;
@@ -154,9 +155,17 @@ const CSS = `
     display:flex;
     flex-direction:column;
     align-items:center;
-    justify-content:space-between;
-    padding:34px 18px 98px;
-    gap:14px;
+    justify-content:center;
+    padding:24px 16px 86px;
+    gap:20px;
+  }
+  .oh .head-stack{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    flex:0 0 auto;
   }
   .oh .h1,.oh .sub,.oh .btns{
     position:relative;
@@ -166,7 +175,7 @@ const CSS = `
     width:100%;
   }
   .oh .h1 span{
-    font-size:clamp(30px,8.5vw,42px);
+    font-size:clamp(30px,8.2vw,40px);
     line-height:1.08;
   }
   .oh .sub{
@@ -176,7 +185,7 @@ const CSS = `
     margin-inline:auto;
   }
   .oh .btns{
-    margin-top:6px;
+    margin-top:4px;
     flex-wrap:wrap;
     gap:10px;
   }
@@ -192,8 +201,9 @@ const CSS = `
     top:auto;
     bottom:auto;
     width:100%;
-    flex:1 1 auto;
-    min-height:clamp(275px,39svh,355px);
+    height:calc(520px * var(--oh-mob-s,0.48));
+    min-height:0;
+    flex:0 0 auto;
     perspective:1980px;
     perspective-origin:50% 54%;
     overflow:visible;
@@ -201,14 +211,14 @@ const CSS = `
   .oh .world{
     left:50%;
     right:auto;
-    top:50%;
+    top:0;
     bottom:auto;
     width:1440px;
     height:981px;
     margin-left:-720px;
-    margin-top:-705px;
-    transform:scale(var(--oh-mob-s,.48));
-    transform-origin:720px 705px;
+    margin-top:-460px;
+    transform:scale(var(--oh-mob-s,0.48));
+    transform-origin:720px 460px;
   }
   .oh .lines,.oh .cardL,.oh .cardR,.oh .badge,.oh .tline,.oh .bline,.oh .avs,.oh .brs,.oh .trusted,.oh .calm{
     display:none;
@@ -251,7 +261,7 @@ const P: Panel[] = [
   [-151, 38, -28, 84, "card", ["ic-o", "route", "Suivi live", "De l’usine à votre port."]],
   [-144, 24, 70, 72, "tile", "a"],
   [178, 25, 66, 72, "tile", "b"],
-  [-176, 36, 160, 74, "card", ["ic-i", "shield", "Prix clairs", "Commission fixe 1 %."]],
+  [-176, 36, 160, 74, "card", ["ic-i", "shield", "Tarifs clairs", "Commission 3% à 8%."]],
 ];
 
 function inner(k: string, x: RingCardData | string | undefined, W: string, H: number) {
@@ -324,8 +334,10 @@ export function OrbitHero({
     if (!el) return;
     const ro = new ResizeObserver(([e]) => {
       const w = e.contentRect.width;
+      const vh = window.innerHeight || 740;
       el.style.setProperty("--oh-s", String(w / 1440));
-      el.style.setProperty("--oh-mob-s", String(Math.max(0.4, Math.min(0.62, (w - 16) / 760))));
+      const mobScale = Math.max(0.42, Math.min(0.58, (w - 16) / 760, (vh * 0.44) / 520));
+      el.style.setProperty("--oh-mob-s", String(mobScale));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -406,41 +418,43 @@ export function OrbitHero({
       <style>{CSS}</style>
 
       <div className="stage">
-        <h1 className="abs h1">
-          <span className="l1">{titleLine1}</span>
-          <span className="l2">{titleLine2}</span>
-        </h1>
+        <div className="head-stack">
+          <h1 className="abs h1">
+            <span className="l1">{titleLine1}</span>
+            <span className="l2">{titleLine2}</span>
+          </h1>
 
-        <p className="abs sub">
-          {sub.map((line, i) => (
-            <span key={i}>
-              {i > 0 && <br />}
-              {line}
-            </span>
-          ))}
-        </p>
+          <p className="abs sub">
+            {sub.map((line, i) => (
+              <span key={i}>
+                {i > 0 && <br />}
+                {line}
+              </span>
+            ))}
+          </p>
 
-        <div className="abs btns">
-          <button
-            type="button"
-            className="btn go"
-            onClick={() => {
-              if (onPrimaryClick) onPrimaryClick();
-              else window.location.hash = primaryHref;
-            }}
-          >
-            {primaryCta} <Arrow />
-          </button>
-          <button
-            type="button"
-            className="btn watch"
-            onClick={() => {
-              if (onSecondaryClick) onSecondaryClick();
-              else window.location.hash = secondaryHref;
-            }}
-          >
-            {secondaryCta}
-          </button>
+          <div className="abs btns">
+            <button
+              type="button"
+              className="btn go"
+              onClick={() => {
+                if (onPrimaryClick) onPrimaryClick();
+                else window.location.hash = primaryHref;
+              }}
+            >
+              {primaryCta} <Arrow />
+            </button>
+            <button
+              type="button"
+              className="btn watch"
+              onClick={() => {
+                if (onSecondaryClick) onSecondaryClick();
+                else window.location.hash = secondaryHref;
+              }}
+            >
+              {secondaryCta}
+            </button>
+          </div>
         </div>
 
         <svg className="abs lines" viewBox="0 0 1440 981" aria-hidden="true">

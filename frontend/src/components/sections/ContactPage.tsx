@@ -4,17 +4,18 @@ import { cn } from "@/lib/utils";
 
 const INTEREST_OPTIONS = [
   "Sourcing sur mesure",
-  "Expédition & Fret",
-  "Marque blanche (OEM)",
+  "Groupages & Catalogue",
+  "Création de marque (OEM/ODM)",
+  "Transit & Expédition seule",
   "Autre",
 ] as const;
 
 const BUDGET_OPTIONS = [
-  "< 500K",
+  "< 100K",
+  "100K – 250K",
+  "250K – 500K",
   "500K – 2M",
-  "2M – 5M",
-  "5M – 10M",
-  "+10M",
+  "+2M",
 ] as const;
 
 function PillWithCaret({
@@ -70,8 +71,8 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
-  const [interest, setInterest] = useState<string>(INTEREST_OPTIONS[0]);
-  const [budget, setBudget] = useState<string>(BUDGET_OPTIONS[1]);
+  const [interest, setInterest] = useState<string | null>(null);
+  const [budget, setBudget] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -86,19 +87,30 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
     setErrorMsg(null);
     setSending(true);
 
+    const subjectParts = [
+      interest || "Demande de contact",
+      budget ? `Budget ${budget} F.CFA` : null,
+    ].filter(Boolean);
+
     try {
       await submitContact({
         name: name.trim(),
         email: email.trim(),
         whatsapp: whatsapp.trim(),
-        subject: `${interest} · Budget ${budget} F.CFA`,
-        message: summary.trim() || `Demande de contact concernant : ${interest} (Budget estimé : ${budget} F.CFA).`,
+        subject: subjectParts.join(" · "),
+        message:
+          summary.trim() ||
+          `Demande de contact${interest ? ` concernant : ${interest}` : ""}${
+            budget ? ` (Budget estimé : ${budget} F.CFA)` : ""
+          }.`,
       });
       setSentSuccess(true);
       setName("");
       setEmail("");
       setWhatsapp("");
       setSummary("");
+      setInterest(null);
+      setBudget(null);
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -132,13 +144,24 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
           {/* Boutons rapides canaux */}
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="mailto:contact@bjbusiness.com"
+              href="mailto:contactbjbusiness229@gmail.com"
               aria-label="Envoyer un e-mail"
               className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 hover:bg-noir hover:text-white hover:border-noir text-noir grid place-items-center transition-colors"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
                 <path d="m4 7 8 6 8-6" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/2290151387789"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contacter sur WhatsApp"
+              className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 hover:bg-noir hover:text-white hover:border-noir text-noir grid place-items-center transition-colors"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
               </svg>
             </a>
             <button
@@ -154,10 +177,10 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
             </button>
           </div>
 
-          {/* Coordonnées empilées façon maquette */}
+          {/* Coordonnées empilées officielles BJ BUSINESS */}
           <div className="space-y-4">
             <a
-              href="mailto:contact@bjbusiness.com"
+              href="mailto:contactbjbusiness229@gmail.com"
               className="flex items-center gap-4 group text-noir/80 hover:text-noir transition-colors"
             >
               <span className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 group-hover:border-terracotta group-hover:text-terracotta grid place-items-center shrink-0 transition-colors">
@@ -166,17 +189,26 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
                   <path d="m4 7 8 6 8-6" />
                 </svg>
               </span>
-              <span className="text-[15.5px] font-medium">contact@bjbusiness.com</span>
+              <span className="text-[15px] font-medium break-all">
+                contactbjbusiness229@gmail.com
+              </span>
             </a>
 
-            <div className="flex items-center gap-4 text-noir/80">
-              <span className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 grid place-items-center shrink-0">
+            <a
+              href="https://wa.me/2290151387789"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 group text-noir/80 hover:text-noir transition-colors"
+            >
+              <span className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 group-hover:border-terracotta group-hover:text-terracotta grid place-items-center shrink-0 transition-colors">
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9Z" />
                 </svg>
               </span>
-              <span className="text-[15.5px] font-medium">WhatsApp Business · Suivi 24–48h</span>
-            </div>
+              <span className="text-[14.5px] font-medium font-mono">
+                +229 01 51 38 77 89 · +229 01 64 88 46 87
+              </span>
+            </a>
 
             <div className="flex items-center gap-4 text-noir/80">
               <span className="w-11 h-11 rounded-xl border border-noir/15 bg-white/70 grid place-items-center shrink-0">
@@ -185,8 +217,8 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
                   <circle cx="12" cy="11" r="2.2" />
                 </svg>
               </span>
-              <span className="text-[15.5px] font-medium">
-                Afrique de l&apos;Ouest &amp; Centrale · Chine
+              <span className="text-[14.5px] font-medium">
+                Togba, Ouega-Tokpa, Abomey-Calavi · Bénin ↔ Chine
               </span>
             </div>
           </div>
@@ -234,7 +266,7 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
                       key={item}
                       label={item}
                       selected={interest === item}
-                      onClick={() => setInterest(item)}
+                      onClick={() => setInterest((prev) => (prev === item ? null : item))}
                     />
                   ))}
                 </div>
@@ -313,7 +345,7 @@ export function ContactPage({ onRequestQuote, onBackHome }: ContactPageProps) {
                       key={item}
                       label={item}
                       selected={budget === item}
-                      onClick={() => setBudget(item)}
+                      onClick={() => setBudget((prev) => (prev === item ? null : item))}
                     />
                   ))}
                 </div>

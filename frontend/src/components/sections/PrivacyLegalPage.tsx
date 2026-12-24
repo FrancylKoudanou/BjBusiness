@@ -1,4 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  BJ_ENTITY_INFO,
+  COMMISSION_TIERS,
+  ESSENTIAL_SEVEN_POINTS,
+  TERMS_ARTICLES,
+} from "@/data/bjBusinessPolicy";
 
 export type LegalTabId = "confidentialite" | "mentions" | "conditions" | "donnees";
 
@@ -18,34 +24,33 @@ const LEGAL_TABS: LegalSectionContent[] = [
   {
     id: "confidentialite",
     tabLabel: "Politique de confidentialité",
-    title: "Vos données sont traitées uniquement pour gérer vos demandes.",
-    updatedAt: "Mise à jour : Décembre 2026",
+    title: "Protection et usage de vos données personnelles.",
+    updatedAt: BJ_ENTITY_INFO.version,
     summary:
-      "BJ Business collecte le strict minimum d’informations pour étudier vos besoins de sourcing, chiffrer vos expéditions et assurer le suivi avec vous.",
+      "Conformément à la loi béninoise n° 2017-20 portant Code du numérique et aux règles de l’APDP, BJ BUSINESS collecte uniquement les données utiles à vos devis, commandes et livraisons.",
     blocks: [
       {
         heading: "1. Données collectées",
         paragraphs: [
-          "Lorsque vous remplissez un formulaire de sourcing personnalisé, de devis, de contact ou de témoignage, nous enregistrons uniquement les informations que vous saisissez : nom ou entreprise, e-mail ou numéro WhatsApp, pays de destination, description de votre produit et éventuelles références ou photos jointes.",
+          "Lorsque vous remplissez un formulaire de sourcing sur mesure, de devis, de contact ou de témoignage, nous enregistrons vos coordonnées (nom ou entreprise, e-mail, numéro WhatsApp), le pays de destination et les détails techniques ou visuels de votre demande.",
         ],
       },
       {
-        heading: "2. Utilisation des informations",
+        heading: "2. Utilisation et transmission stricte",
         paragraphs: [
-          "Vos coordonnées servent exclusivement à rechercher des fournisseurs adaptés en Chine, préparer vos cotations usine et transport, et vous communiquer l’avancement de votre dossier.",
-          "Vos données ne sont jamais vendues, louées ni partagées à des tiers à des fins publicitaires.",
+          "Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux prestataires indispensables à l’exécution de votre commande (fournisseurs, transitaires/transporteurs, hébergeur) ou aux autorités lorsque la loi l’exige.",
         ],
       },
       {
         heading: "3. Témoignages publiés",
         paragraphs: [
-          "Lorsque vous publiez un retour d’expérience, seuls votre prénom ou nom d’entreprise, votre pays, votre activité facultative et votre message apparaissent publiquement. Vos coordonnées privées ne sont jamais affichées sur le site.",
+          "Lorsque vous publiez un retour d’expérience, seuls votre prénom ou nom d’entreprise, votre pays, votre activité facultative et votre avis sont affichés publiquement. Vos coordonnées privées restent confidentielles.",
         ],
       },
       {
-        heading: "4. Conservation et suppression",
+        heading: "4. Vos droits (accès, rectification, suppression)",
         paragraphs: [
-          "Vous pouvez demander à consulter, rectifier ou supprimer vos informations personnelles à tout moment en nous écrivant directement à contact@bjbusiness.com.",
+          `Vous pouvez demander à consulter, rectifier ou supprimer vos données personnelles à tout moment par e-mail à ${BJ_ENTITY_INFO.email}, et saisir l’Autorité de Protection des Données Personnelles (APDP).`,
         ],
       },
     ],
@@ -53,28 +58,31 @@ const LEGAL_TABS: LegalSectionContent[] = [
   {
     id: "mentions",
     tabLabel: "Mentions légales",
-    title: "Informations légales de la plateforme BJ Business.",
-    updatedAt: "Éditeur · BJ Business",
+    title: "Identification officielle de BJ BUSINESS.",
+    updatedAt: "IFU · RCCM · République du Bénin",
     summary:
-      "Plateforme d’accompagnement au sourcing produit, vérification fournisseur et logistique internationale entre la Chine et l’Afrique.",
+      "Informations légales d’identification de l’établissement exploitant la plateforme bj-business.vercel.app.",
     blocks: [
       {
-        heading: "1. Éditeur du site",
+        heading: "1. Éditeur et exploitant",
         paragraphs: [
-          "BJ Business — Service d’approvisionnement, contrôle et fret Chine → Afrique de l’Ouest et Centrale (Togo, Bénin, Côte d’Ivoire, Sénégal, Cameroun).",
-          "Contact officiel : contact@bjbusiness.com",
+          `${BJ_ENTITY_INFO.brand} — ${BJ_ENTITY_INFO.legalForm} exploité par ${BJ_ENTITY_INFO.owner}.`,
+          `N° IFU : ${BJ_ENTITY_INFO.ifu} · N° RCCM : ${BJ_ENTITY_INFO.rccm}.`,
+          `Siège : ${BJ_ENTITY_INFO.address}.`,
         ],
       },
       {
-        heading: "2. Nature de l’activité",
+        heading: "2. Contacts officiels uniquement",
         paragraphs: [
-          "BJ Business accompagne les entreprises, commerçants et particuliers dans l’identification d’usines en Chine, le suivi de commande avec commission transparente de 1 %, la réception en entrepôt et l’expédition maritime ou aérienne.",
+          `E-mail officiel : ${BJ_ENTITY_INFO.email}`,
+          `Téléphones / WhatsApp : ${BJ_ENTITY_INFO.phones[0]} et ${BJ_ENTITY_INFO.phones[1]}.`,
+          "Seuls ces numéros sont officiels pour le suivi et la finalisation des paiements (avec délivrance systématique d’un reçu).",
         ],
       },
       {
-        heading: "3. Propriété intellectuelle",
+        heading: "3. Droit applicable et litiges",
         paragraphs: [
-          "Tous les textes, visuels, composants d’interface et éléments graphiques présentés sur cette plateforme appartiennent à BJ Business. Toute reproduction sans autorisation écrite est interdite.",
+          "Toute réclamation reçoit un accusé de réception sous 48 heures et une réponse sous 15 jours. À défaut d’accord amiable sous 30 jours, les litiges relèvent des juridictions compétentes du Bénin (Code du numérique, loi n° 2017-20).",
         ],
       },
     ],
@@ -82,52 +90,47 @@ const LEGAL_TABS: LegalSectionContent[] = [
   {
     id: "conditions",
     tabLabel: "Conditions & Caution",
-    title: "Règles de fonctionnement, commission et caution sourcing.",
-    updatedAt: "Transparence tarifaire",
+    title: "Barème des commissions, caution et délais d’expédition.",
+    updatedAt: "Extraits officiels · Articles 01 à 20",
     summary:
-      "Chaque demande suit un cadre clair avant tout engagement financier : vous validez toujours le devis final avant le lancement.",
+      "Rien n’est engagé sans devis accepté et contrat signé électroniquement. Aucun paiement par carte bancaire n’est effectué sur le site.",
     blocks: [
       {
-        heading: "1. Commission de 1 %",
+        heading: "1. Barème dégressif des commissions (hors transport et douane)",
+        paragraphs: COMMISSION_TIERS.map((t) => `• ${t.range} : ${t.commission} — ${t.scope}`),
+      },
+      {
+        heading: "2. Caution de 15 000 FCFA (uniquement recherche sur mesure)",
         paragraphs: [
-          "Pour le sourcing et la gestion complète d’achat auprès des fournisseurs en Chine, BJ Business applique une commission transparente fixe de 1 % par article commandé, affichée dès la proposition.",
+          "Aucune caution pour les groupages, le catalogue ou le transit seul (0 FCFA). Une caution de 15 000 FCFA est demandée uniquement pour lancer une recherche sur mesure.",
+          "Une fois la recherche lancée, la caution n’est pas remboursée si le Client n’achète pas, sauf deux cas : (1) le Client achète (déduite à 100 % de sa commande), ou (2) BJ BUSINESS ne trouve pas le produit demandé selon ses critères écrits (remboursée).",
         ],
       },
       {
-        heading: "2. Caution de 10 000 F CFA (sourcing personnalisé)",
+        heading: "3. Délais indicatifs et Clause douanière",
         paragraphs: [
-          "Le lancement d’une recherche sourcing personnalisée requiert une caution unique de 10 000 F CFA. Cette somme garantit le sérieux de la demande et est intégralement déduite de votre facture finale dès validation de commande.",
-          "En cas d’annulation de votre part après le démarrage des recherches, cette caution reste non remboursable.",
-        ],
-      },
-      {
-        heading: "3. Expédition seule (mode Logistique)",
-        paragraphs: [
-          "Si vous avez déjà acheté votre marchandise et souhaitez uniquement la faire réceptionner, contrôler et expédier depuis nos entrepôts chinois, aucune caution de recherche n’est facturée.",
+          "Aérien : 15 à 30 jours. Maritime : 60 à 90 jours, comptés à partir du jour d’expédition par le transitaire. Les retards dus aux contrôles sanitaires/douaniers ou encombrements portuaires ne donnent pas lieu à indemnisation ; frais de livraison locale à la charge du Client.",
+          "Le Client consommateur dispose d’un délai légal de rétractation de 15 jours ouvrables (art. 348 du Code du numérique, hors biens sur mesure / OEM / ODM).",
         ],
       },
     ],
   },
   {
     id: "donnees",
-    tabLabel: "Cookies & Sécurité",
-    title: "Navigation sobre et protection de vos échanges.",
-    updatedAt: "Zéro pistage publicitaire",
+    tabLabel: "Conditions complètes (20 articles)",
+    title: "Intégralité des Conditions d’utilisation et de service.",
+    updatedAt: BJ_ENTITY_INFO.version,
     summary:
-      "Notre site privilégie la simplicité : aucune régie publicitaire tierce ne suit votre navigation sur BJ Business.",
+      "Consultez ci-dessous l’essentiel en 7 points ainsi que l’ensemble des articles 01 à 20.",
     blocks: [
       {
-        heading: "1. Fonctionnement technique uniquement",
-        paragraphs: [
-          "Seules les informations techniques strictement nécessaires au chargement des pages, à l’affichage fluide et à la mémorisation temporaire de votre navigation sont utilisées.",
-        ],
+        heading: "L’essentiel en 7 points",
+        paragraphs: ESSENTIAL_SEVEN_POINTS.map((p) => `• ${p.subject} : ${p.rule}`),
       },
-      {
-        heading: "2. Liens externes",
-        paragraphs: [
-          "Lorsque vous ouvrez une plateforme partenaire (Alibaba, 1688, Made-in-China ou AliExpress) pour repérer un article, vous consultez ces sites selon leurs propres règles de confidentialité.",
-        ],
-      },
+      ...TERMS_ARTICLES.map((art) => ({
+        heading: `${art.code} · ${art.title}`,
+        paragraphs: [...art.paragraphs, ...(art.bullets ? art.bullets.map((b) => `• ${b}`) : [])],
+      })),
     ],
   },
 ];
@@ -135,16 +138,16 @@ const LEGAL_TABS: LegalSectionContent[] = [
 const LEGAL_ANIM_CSS = `
 .bj-legal-panel {
   transition:
-    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bj-legal-panel[data-phase="exiting"] {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(10px);
 }
 .bj-legal-panel[data-phase="entering"] {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
 .bj-legal-panel[data-phase="visible"] {
   opacity: 1;
@@ -194,7 +197,7 @@ export function PrivacyLegalPage({
           setPhase("visible");
         });
       });
-    }, 150);
+    }, 180);
   };
 
   const current = LEGAL_TABS.find((t) => t.id === activeTabId) ?? LEGAL_TABS[0];
@@ -209,8 +212,8 @@ export function PrivacyLegalPage({
           Confidentialité &amp; informations légales.
         </h1>
         <p className="bj-body-muted text-[16px] sm:text-[17.5px]">
-          Retrouvez en toute simplicité nos règles sur vos données, nos mentions légales et les
-          conditions transparentes qui encadrent nos services.
+          Retrouvez nos règles de protection des données, nos mentions légales officielles et
+          l’ensemble de nos conditions de service.
         </p>
       </div>
 
@@ -269,7 +272,7 @@ export function PrivacyLegalPage({
 
         <div className="pt-6 border-t border-noir/10 flex flex-wrap items-center justify-between gap-4">
           <span className="text-[13.5px] text-noir/60">
-            Une question sur vos données ou nos conditions ?
+            Contacts officiels : {BJ_ENTITY_INFO.email} · {BJ_ENTITY_INFO.phones[0]}
           </span>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={onOpenContact} className="bj-btn bj-btn-outline h-10 px-5 text-[13.5px]">

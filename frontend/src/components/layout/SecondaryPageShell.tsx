@@ -2,17 +2,9 @@ import type { ReactNode } from "react";
 import { BjLogo } from "@/components/ui/BjLogo";
 import { Breadcrumb, type BreadcrumbSegment } from "@/components/ui/breadcrumb";
 
-export interface SecondaryFilterOption {
-  id: string;
-  label: string;
-}
-
 interface SecondaryPageShellProps {
   onBackHome: () => void;
   breadcrumbItems?: BreadcrumbSegment[];
-  filters?: SecondaryFilterOption[];
-  activeFilterId?: string;
-  onSelectFilter?: (filterId: string) => void;
   children: ReactNode;
 }
 
@@ -23,9 +15,6 @@ interface SecondaryPageShellProps {
 export function SecondaryPageShell({
   onBackHome,
   breadcrumbItems,
-  filters,
-  activeFilterId,
-  onSelectFilter,
   children,
 }: SecondaryPageShellProps) {
   return (
@@ -73,45 +62,6 @@ export function SecondaryPageShell({
             <BjLogo size={36} />
           </button>
         </div>
-
-        {/* Barre de filtres pilules en haut sur desktop uniquement (sur mobile/tablette, les boutons suivent le titre) */}
-        {filters && filters.length > 0 && onSelectFilter && (
-          <div className="hidden lg:flex mt-9 flex-wrap items-start justify-center gap-2.5">
-            {filters.map((filter) => {
-              const isActive = activeFilterId === filter.id;
-              return (
-                <div key={filter.id} className="flex flex-col items-center">
-                  <button
-                    type="button"
-                    onClick={() => onSelectFilter(filter.id)}
-                    aria-pressed={isActive}
-                    className={isActive ? "bj-pill bj-pill-active" : "bj-pill"}
-                  >
-                    {filter.label}
-                  </button>
-                  <span
-                    aria-hidden="true"
-                    className={`mt-1.5 text-noir transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  >
-                    <svg
-                      viewBox="0 0 12 8"
-                      className="w-2.5 h-2"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M1.5 6.5 6 2l4.5 4.5" />
-                    </svg>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        )}
       </header>
 
       <main className="bj-container">{children}</main>

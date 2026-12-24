@@ -35,25 +35,25 @@ const SOURCING_TRACKS: SourcingTrack[] = [
     ],
     minLead: "48h ouvrées",
     idealFor: "Commerçants, boutiques et revendeurs démarrant ou réassortissant un produit précis.",
-    costModel: "Commission fixe transparente de 1 % par article commandé.",
+    costModel: "Barème dégressif transparent (10 000 F forfait puis 8 %, 5 % ou 3 % selon montant).",
   },
   {
     id: "oem",
     code: "02",
-    title: "Marque blanche & OEM / ODM",
-    subtitle: "Adaptez un produit existant à votre marque et à votre marché.",
+    title: "Création de marque (OEM / ODM)",
+    subtitle: "Adaptez un produit existant (OEM) ou créez un modèle sur cahier des charges (ODM).",
     description:
-      "Logo apposé sur le produit, packaging personnalisé, notices en français ou ajustement de spécifications techniques : nous coordonnons l’atelier jusqu’au bon à tirer.",
+      "En OEM, vous apposez votre logo, packaging et étiquettes sur un produit d'usine ; en ODM, nous coordonnons la conception complète, le prototypage et la fabrication sur mesure.",
     glyph: "package",
-    tag: "SUR MESURE · OEM",
+    tag: "MARQUE · OEM / ODM",
     deliverables: [
       "Maquette de marquage et d’emballage validée avant série",
-      "Prototype ou pré-série filmé et vérifié en atelier",
+      "Prototype ou pré-série filmé et vérifié (réponse sous 72h)",
       "Suivi strict de vos exigences de qualité et de finition",
     ],
     minLead: "5 à 10 jours (échantillon)",
     idealFor: "Marques africaines qui souhaitent se différencier avec leur propre identité produit.",
-    costModel: "Tarif usine négocié + 1 % de commission transparente sur la commande.",
+    costModel: "Caution recherche 15 000 FCFA (déduite si achat) + barème dégressif 3 % à 8 %.",
   },
   {
     id: "industriel",
@@ -61,7 +61,7 @@ const SOURCING_TRACKS: SourcingTrack[] = [
     title: "Équipements & lignes de production",
     subtitle: "Machines, outillage et matériels professionnels sur cahier des charges.",
     description:
-      "Pour vos ateliers, unités de transformation ou chantiers, nous sourçons les machines adaptées à votre tension électrique, votre rendement cible et vos pièces d’usure.",
+      "Pour vos ateliers, unités de transformation, agriculture ou chantiers, nous sourçons les machines adaptées à votre tension électrique, votre rendement cible et vos pièces d’usure.",
     glyph: "factory",
     tag: "INDUSTRIE & PRO",
     deliverables: [
@@ -71,48 +71,48 @@ const SOURCING_TRACKS: SourcingTrack[] = [
     ],
     minLead: "3 à 5 jours ouvrés",
     idealFor: "PME, unités agroalimentaires, ateliers de fabrication et entreprises BTP.",
-    costModel: "Accompagnement technique dédié + 1 % de commission sur valeur matériel.",
+    costModel: "Tarif grossiste dès 3 % au-delà de 2 000 000 FCFA (ou devis volume dédié).",
   },
   {
     id: "consolidation",
     code: "04",
-    title: "Consolidation & expédition seule",
-    subtitle: "Regroupez vos lots ou faites expédier des articles déjà achetés.",
+    title: "Groupages & transit seul",
+    subtitle: "Rejoignez nos lots groupés ou expédiez des achats déjà payés en Chine.",
     description:
-      "Que vous passiez par notre service de commande ou que vous ayez déjà acheté chez un fournisseur en Chine, notre entrepôt réceptionne vos colis, contrôle chaque référence et optimise l’envoi.",
+      "Que vous réserviez un produit en groupage (instruments de musique, tech, mode, pro…) ou que vous ayez déjà acheté chez un fournisseur chinois, notre entrepôt réceptionne, contrôle et expédie.",
     glyph: "ship",
-    tag: "ENTREPÔT & FRET",
+    tag: "GROUPAGE & TRANSIT",
     deliverables: [
-      "Réception et comptage article par article en entrepôt",
-      "Contrôle qualité visuel, pesée et reportage photo envoyé",
-      "Groupage maritime ou aérien jusqu’au port convenu",
+      "Caution de recherche : 0 FCFA sur les groupages et le transit seul",
+      "Contrôle qualité visuel, pesée / calcul CBM et reportage photo",
+      "Fret aérien (15–30 j) ou maritime (60–90 j) dès départ transitaire",
     ],
     minLead: "Suivi continu",
-    idealFor: "Clients ayant déjà payé leur fournisseur en Chine et cherchant un logisticien fiable.",
-    costModel: "Aucune caution de recherche · Cotation fret claire selon poids / volume (CBM).",
+    idealFor: "Clients profitant du catalogue groupé ou cherchant un transit fiable Chine → Bénin / Afrique.",
+    costModel: "0 FCFA de caution · Facturation au poids facturable (aérien) ou volume CBM (min. 0,10).",
   },
 ];
 
 const WORKFLOW_MILESTONES = [
   {
     step: "01",
-    label: "Brief & spécifications",
-    detail: "Photo, fiche, quantité cible et port de destination en Afrique.",
+    label: "Devis & parcours clair",
+    detail: "0 F sur groupage/transit, ou caution 15 000 FCFA déduite pour un sourcing sur mesure.",
   },
   {
     step: "02",
-    label: "Audit & cotation claire",
-    detail: "Offres usine + fret + commission fixe de 1 % par article.",
+    label: "Contrat en ligne & WhatsApp",
+    detail: "Signature électronique + règlement Mobile Money (MTN/Moov/Celtiis) ou espèces avec reçu.",
   },
   {
     step: "03",
-    label: "Validation d’échantillon",
-    detail: "Vérification matière, finition et marquage avant production.",
+    label: "Échantillon & contrôle 72h",
+    detail: "Photos/vidéos en entrepôt et tracking transmis avec suivi étape par étape.",
   },
   {
     step: "04",
-    label: "Production & expédition",
-    detail: "Contrôle en entrepôt, chargement et suivi jusqu’à réception.",
+    label: "Acheminement 15–30 j / 60–90 j",
+    detail: "Délais indicatifs à compter de l'expédition par le transitaire jusqu'au retrait.",
   },
 ];
 
@@ -162,44 +162,44 @@ const CHINA_HUBS: ChinaHub[] = [
 
 const AFRICA_CORRIDORS = [
   {
+    code: "CN-BJ",
+    hubId: "guangzhou",
+    hub: "Guangzhou / Nansha",
+    port: "Bénin · Cotonou / Abomey-Calavi",
+    sea: "60–90 j",
+    air: "15–30 j",
+  },
+  {
     code: "CN-TG",
     hubId: "guangzhou",
     hub: "Guangzhou / Nansha",
     port: "Togo · Port de Lomé",
-    sea: "32–38 j",
-    air: "5–7 j",
+    sea: "60–90 j",
+    air: "15–30 j",
   },
   {
     code: "CN-CI",
     hubId: "yiwu",
     hub: "Yiwu / Ningbo",
     port: "Côte d’Ivoire · Port d’Abidjan",
-    sea: "34–40 j",
-    air: "6–8 j",
+    sea: "60–90 j",
+    air: "15–30 j",
   },
   {
     code: "CN-SN",
     hubId: "shenzhen",
     hub: "Shenzhen / Shekou",
     port: "Sénégal · Port de Dakar",
-    sea: "30–36 j",
-    air: "5–7 j",
-  },
-  {
-    code: "CN-BJ",
-    hubId: "guangzhou",
-    hub: "Guangzhou",
-    port: "Bénin · Port de Cotonou",
-    sea: "33–39 j",
-    air: "5–7 j",
+    sea: "60–90 j",
+    air: "15–30 j",
   },
   {
     code: "CN-CM",
     hubId: "ningbo",
     hub: "Ningbo / Shanghai",
     port: "Cameroun · Port de Douala",
-    sea: "36–44 j",
-    air: "6–8 j",
+    sea: "60–90 j",
+    air: "15–30 j",
   },
 ];
 
@@ -828,7 +828,7 @@ export function SourcingGuidePage({
 
             <div className="pt-4 border-t border-dashed border-noir/15 flex flex-wrap items-center justify-between gap-4">
               <span className="font-mono text-[12px] text-noir/65">
-                Tarification transparente : <strong className="text-noir">1 %</strong> de commission fixe par article commandé.
+                Tarification transparente : <strong className="text-noir">barème dégressif (3 % – 8 %)</strong> · 0 FCFA de caution sur groupage &amp; transit.
               </span>
 
               <button type="button" onClick={onRequestQuote} className="bj-btn bj-btn-accent">

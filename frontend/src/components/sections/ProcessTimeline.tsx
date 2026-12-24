@@ -243,14 +243,14 @@ export function ProcessTimeline({
           ))}
         </div>
 
-        {/* Note transparente sur la commission de 1 % + passerelle La Promesse */}
+        {/* Note transparente sur le barème dégressif + passerelle La Promesse */}
         <div className="rounded-[26px] bg-noir text-ivory px-6 py-7 md:px-10 md:py-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-[680px] space-y-2">
             <p className="font-display text-[19px] sm:text-[22px] font-semibold tracking-[-0.02em] text-white leading-snug">
-              BJ Business prélève une commission fixe de 1 % sur chaque article commandé — sans frais cachés.
+              Une tarification dégressive et transparente : 10 000 FCFA forfait, puis 8 %, 5 % ou 3 % selon le volume.
             </p>
             <p className="text-[14.5px] leading-[1.6] text-ivory/72">
-              Ce taux unique couvre l&apos;accès direct aux usines, la vérification en entrepôt et la coordination complète jusqu&apos;à la livraison.
+              La qualité à moindre coût : 0 FCFA de caution pour nos groupages et le transit seul, et 15 000 FCFA de caution (déductible de la commande) uniquement pour les recherches sur mesure.
             </p>
           </div>
 

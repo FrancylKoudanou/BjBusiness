@@ -27,26 +27,26 @@ export interface CategoryTagItem {
 
 /* Ligne 1 (défile vers la gauche) : tous les items ont le devant en triangle à gauche et le derrière carré à droite */
 const ROW_ONE: CategoryTagItem[] = [
-  { id: "electronique", label: "Électronique", shape: "tag-left", tone: "noir", glyph: "cpu" },
-  { id: "equipements", label: "Équipements & Machines", shape: "tag-left", tone: "terracotta", glyph: "factory" },
-  { id: "mode", label: "Mode & Textile", shape: "tag-left", tone: "ivory-muted", glyph: "shirt" },
-  { id: "maison", label: "Maison & Mobilier", shape: "tag-left", tone: "white", glyph: "home" },
-  { id: "solaire", label: "Énergie solaire", shape: "tag-left", tone: "terracotta-deep", glyph: "sun" },
-  { id: "bebe", label: "Bébé & Puériculture", shape: "tag-left", tone: "ivory-soft", glyph: "baby" },
-  { id: "eclairage", label: "Éclairage & LED", shape: "tag-left", tone: "noir", glyph: "sparkle" },
-  { id: "telephonie", label: "Téléphonie & Tech", shape: "tag-left", tone: "terracotta", glyph: "cpu" },
+  { id: "musique", label: "Instruments de musique", shape: "tag-left", tone: "terracotta", glyph: "sparkle" },
+  { id: "sonorisation", label: "Sonorisation & Studio", shape: "tag-left", tone: "noir", glyph: "cpu" },
+  { id: "electronique", label: "Électronique & High-Tech", shape: "tag-left", tone: "white", glyph: "cpu" },
+  { id: "equipements", label: "Équipements & Machines", shape: "tag-left", tone: "ivory-muted", glyph: "factory" },
+  { id: "mode", label: "Mode & Accessoires", shape: "tag-left", tone: "terracotta-deep", glyph: "shirt" },
+  { id: "maison", label: "Électroménager & Maison", shape: "tag-left", tone: "ivory-soft", glyph: "home" },
+  { id: "solaire", label: "Énergie solaire", shape: "tag-left", tone: "noir", glyph: "sun" },
+  { id: "beaute", label: "Beauté & Bien-être", shape: "tag-left", tone: "terracotta", glyph: "sparkle" },
 ];
 
 /* Ligne 2 (défile vers la droite) : tous les items ont le devant en triangle à droite et le derrière carré à gauche */
 const ROW_TWO: CategoryTagItem[] = [
-  { id: "materiaux", label: "Matériaux & BTP", shape: "tag-right", tone: "terracotta", glyph: "bricks" },
-  { id: "emballages", label: "Emballages & Pro", shape: "tag-right", tone: "white", glyph: "box" },
-  { id: "auto", label: "Auto & Pièces", shape: "tag-right", tone: "noir", glyph: "car" },
-  { id: "quincaillerie", label: "Quincaillerie", shape: "tag-right", tone: "ivory-muted", glyph: "wrench" },
-  { id: "beaute", label: "Beauté & Soins", shape: "tag-right", tone: "terracotta-deep", glyph: "sparkle" },
-  { id: "loisirs", label: "Loisirs & Sport", shape: "tag-right", tone: "ivory-soft", glyph: "compass" },
-  { id: "electromenager", label: "Électroménager", shape: "tag-right", tone: "white", glyph: "home" },
-  { id: "fournitures", label: "Fournitures Pro", shape: "tag-right", tone: "noir", glyph: "box" },
+  { id: "guitares", label: "Guitares & Claviers", shape: "tag-right", tone: "noir", glyph: "sparkle" },
+  { id: "agriculture", label: "Machines & Agriculture", shape: "tag-right", tone: "terracotta", glyph: "factory" },
+  { id: "informatique", label: "Informatique & Bureau", shape: "tag-right", tone: "white", glyph: "cpu" },
+  { id: "maroquinerie", label: "Chaussures & Maroquinerie", shape: "tag-right", tone: "ivory-muted", glyph: "shirt" },
+  { id: "cuisine", label: "Cuisine & Éclairage", shape: "tag-right", tone: "terracotta-deep", glyph: "home" },
+  { id: "cosmetiques", label: "Cosmétiques & Soins", shape: "tag-right", tone: "ivory-soft", glyph: "sparkle" },
+  { id: "outillage", label: "Outillage & Chantier", shape: "tag-right", tone: "white", glyph: "wrench" },
+  { id: "oem-odm", label: "Création OEM / ODM", shape: "tag-right", tone: "noir", glyph: "box" },
 ];
 
 function CategoryIcon({ glyph }: { glyph: CategoryGlyph }) {

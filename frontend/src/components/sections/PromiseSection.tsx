@@ -52,12 +52,12 @@ export const PROMISE_PILLARS: PillarSpec[] = [
     imageAlt: "Illustration contrôle qualité et calcul de coût rendu",
     metrics: [
       { label: "Inspection", value: "Avant expédition" },
-      { label: "Commission", value: "1 % fixe / article" },
+      { label: "Commission", value: "Forfait 10K · 3% à 8%" },
     ],
     checkpoints: [
-      "Vérification d’échantillons, photos et fiches matières",
-      "Tarification claire : prix usine + fret + commission fixe de 1 % par article commandé",
-      "Contrôle qualité physique avant le chargement du conteneur",
+      "Vérification d’échantillons, photos et fiches matières (validation sous 72h)",
+      "Barème clair : forfait 10 000 F ou 3 % à 8 % selon tranche — zéro caution sur groupage",
+      "Contrôle qualité physique en entrepôt avant chargement",
     ],
   },
   {
@@ -72,33 +72,37 @@ export const PROMISE_PILLARS: PillarSpec[] = [
     imageSrc: "/images/promise-supply.svg",
     imageAlt: "Illustration logistique et acheminement Chine vers Afrique",
     metrics: [
-      { label: "Modes", value: "Maritime & Aérien" },
+      { label: "Aérien / Mer", value: "15–30 j / 60–90 j" },
       { label: "Suivi", value: "Étape par étape" },
     ],
     checkpoints: [
-      "Consolidation de plusieurs fournisseurs en un seul envoi",
-      "Arbitrage fret maritime (LCL/FCL) ou aérien selon l’urgence",
-      "Suivi documentaire et dédouanement jusqu’à la livraison",
+      "Achat groupage (0 FCFA de caution) ou transit seul pour achats déjà payés",
+      "Délais indicatifs comptés dès expédition transitaire (15–30 j air · 60–90 j mer)",
+      "Suivi en temps réel et notifications d’arrivée à l’entrepôt",
     ],
   },
 ];
 
 const PROMISE_ANIM_CSS = `
 .bj-prom-stage {
+  will-change: opacity, transform, filter;
   transition:
-    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 220ms ease;
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms ease;
 }
 .bj-prom-stage[data-phase="exiting"] {
   opacity: 0;
-  transform: translate3d(0, 10px, 0) scale(0.992);
-  filter: blur(4px);
+  transform: translate3d(0, 14px, 0) scale(0.988);
+  filter: blur(6px);
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 .bj-prom-stage[data-phase="entering"] {
   opacity: 0;
-  transform: translate3d(0, -8px, 0) scale(0.992);
-  filter: blur(4px);
+  transform: translate3d(0, -10px, 0) scale(0.988);
+  filter: blur(6px);
+  transition: none;
 }
 .bj-prom-stage[data-phase="visible"] {
   opacity: 1;
@@ -115,7 +119,7 @@ const PROMISE_ANIM_CSS = `
 }
 `;
 
-const MOBILE_PILLAR_FILTERS: Array<{ id: PromisePillarId; label: string }> = [
+const PILLAR_FILTERS: Array<{ id: PromisePillarId; label: string }> = [
   { id: "tout", label: "Tout" },
   { id: "trouver", label: "01 · Trouver" },
   { id: "verifier", label: "02 · Vérifier" },
@@ -161,7 +165,7 @@ export function PromiseSection({
           setPhase("visible");
         });
       });
-    }, 170);
+    }, 240);
   }, [activeFilter, renderedFilter]);
 
   const selectedPillar =
@@ -173,7 +177,7 @@ export function PromiseSection({
     <section aria-labelledby="promise-heading" className="space-y-12">
       <style>{PROMISE_ANIM_CSS}</style>
 
-      {/* En-tête éditorial de la section La Promesse */}
+      {/* En-tête éditorial : titre principal -> description -> boutons de navigation (sur mobile, tablette ET PC) */}
       <div className="max-w-[900px] mx-auto text-center space-y-5">
         <h1 id="promise-heading" className="bj-display-xl">
           Acheter à l&apos;international ne devrait pas être un parcours compliqué.
@@ -185,9 +189,8 @@ export function PromiseSection({
           ces étapes dans une expérience plus simple, plus lisible et mieux organisée. »
         </p>
 
-        {/* Boutons de navigation placés APRÈS le titre principal sur mobile et tablette (< lg) */}
-        <div className="lg:hidden pt-2 flex flex-wrap items-start justify-center gap-2.5">
-          {MOBILE_PILLAR_FILTERS.map((filter) => {
+        <div className="pt-3 flex flex-wrap items-start justify-center gap-2.5">
+          {PILLAR_FILTERS.map((filter) => {
             const isActive = activeFilter === filter.id;
             return (
               <div key={filter.id} className="flex flex-col items-center">
@@ -249,8 +252,8 @@ export function PromiseSection({
             </div>
           </div>
 
-          {/* Composition horizontale : file glissable sur mobile (< md), tablette et desktop inchangés */}
-          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 px-0.5 pb-2 md:grid md:grid-cols-1 lg:grid-cols-12 md:gap-4 md:overflow-visible md:px-0 md:pb-0 items-stretch">
+          {/* Composition horizontale : file glissable sans barre visible sur mobile (< md), tablette et desktop inchangés */}
+          <div className="bj-no-scrollbar flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 px-0.5 pb-1 md:grid md:grid-cols-1 lg:grid-cols-12 md:gap-4 md:overflow-visible md:px-0 md:pb-0 items-stretch">
             {/* BLOC 1 : TROUVER — Visuel haut + texte bas sur surface blanche */}
             <article className="shrink-0 w-[88%] snap-center md:w-auto lg:col-span-4 rounded-[22px] bg-white border border-noir/10 p-5 sm:p-6 flex flex-col justify-between gap-6">
               <div className="space-y-4">
@@ -337,7 +340,7 @@ export function PromiseSection({
                     Audit QC
                   </span>
                   <span className="inline-flex items-center rounded-full border border-terracotta/50 bg-terracotta/15 px-3 py-1 font-mono text-[11px] text-terracotta">
-                    Commission 1 % / article
+                    Barème 3% – 8%
                   </span>
                 </div>
               </div>

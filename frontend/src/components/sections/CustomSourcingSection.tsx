@@ -32,15 +32,15 @@ const REASSURANCE_CARDS: Record<
       glyph: "search",
     },
     {
-      title: "1 % FIXE",
-      subtitle: "COMMISSION TRANSPARENTE",
-      detail: "Zéro marge cachée sur vos articles",
+      title: "BARÈME 3% – 8%",
+      subtitle: "COMMISSION DÉGRESSIVE",
+      detail: "Forfait 10K · 8% · 5% · 3% selon volume",
       glyph: "card",
     },
     {
-      title: "10 000 FCFA",
-      subtitle: "CAUTION DÉDUCTIBLE",
-      detail: "Déduite intégralement de la facture",
+      title: "15 000 FCFA",
+      subtitle: "CAUTION SUR MESURE",
+      detail: "Déduite si achat · 0 F sur transit",
       glyph: "shield",
     },
   ],
@@ -52,15 +52,15 @@ const REASSURANCE_CARDS: Record<
       glyph: "package",
     },
     {
-      title: "INSPECTION",
-      subtitle: "PREUVE PHOTO & POIDS",
-      detail: "Vérification colis avant chargement",
+      title: "0 FCFA CAUTION",
+      subtitle: "TRANSIT & EXPÉDITION SEULS",
+      detail: "Achats déjà payés au fournisseur",
       glyph: "shield",
     },
     {
       title: "MER & AIR",
-      subtitle: "FRET OPTIMISÉ",
-      detail: "5–8 j aérien · 30–44 j maritime",
+      subtitle: "FRET INDICATIF",
+      detail: "15–30 j aérien · 60–90 j maritime",
       glyph: "ship",
     },
     {
@@ -108,11 +108,11 @@ const CHINA_HUB_OPTIONS: TSelectData[] = [
 ];
 
 const DESTINATION_OPTIONS: TSelectData[] = [
-  { id: "tg", value: "Togo (Port de Lomé)", label: "Togo (Port de Lomé)", description: "Marit. 32–38 j · Aér. 5–7 j", icon: "TG" },
-  { id: "ci", value: "Côte d'Ivoire (Port d'Abidjan)", label: "Côte d'Ivoire (Abidjan)", description: "Marit. 34–40 j · Aér. 6–8 j", icon: "CI" },
-  { id: "sn", value: "Sénégal (Port de Dakar)", label: "Sénégal (Port de Dakar)", description: "Marit. 30–36 j · Aér. 5–7 j", icon: "SN" },
-  { id: "bj", value: "Bénin (Port de Cotonou)", label: "Bénin (Port de Cotonou)", description: "Marit. 33–39 j · Aér. 5–7 j", icon: "BJ" },
-  { id: "cm", value: "Cameroun (Port de Douala)", label: "Cameroun (Port de Douala)", description: "Marit. 36–44 j · Aér. 6–8 j", icon: "CM" },
+  { id: "bj", value: "Bénin (Port de Cotonou)", label: "Bénin (Cotonou / Calavi)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "BJ" },
+  { id: "tg", value: "Togo (Port de Lomé)", label: "Togo (Port de Lomé)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "TG" },
+  { id: "ci", value: "Côte d'Ivoire (Port d'Abidjan)", label: "Côte d'Ivoire (Abidjan)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "CI" },
+  { id: "sn", value: "Sénégal (Port de Dakar)", label: "Sénégal (Port de Dakar)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "SN" },
+  { id: "cm", value: "Cameroun (Port de Douala)", label: "Cameroun (Port de Douala)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "CM" },
   { id: "other", value: "Autre pays d'Afrique", label: "Autre pays d'Afrique", description: "Corridor dédié sur devis", icon: "AF" },
 ];
 
@@ -123,55 +123,59 @@ const AFTER_STEPS: Record<
   sourcing: [
     {
       num: "01",
-      title: "Validation du brief & caution",
-      copy: "Votre caution de 10 000 F CFA ouvre immédiatement la recherche auprès de nos agents en Chine.",
+      title: "Brief & caution de 15 000 FCFA",
+      copy: "La caution ouvre immédiatement votre recherche sur mesure en Chine (0 FCFA pour les groupages, le catalogue et le transit seul).",
     },
     {
       num: "02",
-      title: "Comparatif fournisseurs",
-      copy: "Vous recevez les prix usine, MOQ et conditions d'expédition. La commission de 1 % est affichée d'avance.",
+      title: "Devis, barème & contrat en ligne",
+      copy: "Vous recevez les prix usine, la commission dégressive (10 000 F forfait puis 8 %, 5 % ou 3 %) et validez par signature + Mobile Money sur WhatsApp.",
     },
     {
       num: "03",
-      title: "Commande, contrôle & départ",
-      copy: "La caution est déduite à 100 % de votre facture finale. Contrôle en entrepôt avant expédition.",
+      title: "Achat, contrôle & déduction caution",
+      copy: "La caution de 15 000 FCFA est intégralement déduite si vous achetez, ou remboursée si nous ne trouvons pas votre produit selon vos critères écrits.",
     },
   ],
   logistique: [
     {
       num: "01",
-      title: "Adresse de notre entrepôt",
-      copy: "Nous vous transmettons l'adresse exacte et votre code colisage à communiquer à votre vendeur chinois.",
+      title: "Aucune caution de recherche",
+      copy: "Vous avez déjà payé votre fournisseur en Chine : nous vous transmettons l'adresse d'entrepôt et votre référence colis.",
     },
     {
       num: "02",
-      title: "Réception & reportage photo",
-      copy: "Dès l'arrivée des cartons, nous vérifions le poids, l'état des colis et vous envoyons les photos.",
+      title: "Pesée, CBM & preuve photo",
+      copy: "Aérien calculé au max(poids réel, poids volumétrique) ; maritime au volume CBM (min. 0,10 CBM) avec photos avant départ.",
     },
     {
       num: "03",
-      title: "Chargement & suivi jusqu'au port",
-      copy: "Selon votre choix aérien ou maritime, vos marchandises embarquent avec un suivi jusqu'à la livraison.",
+      title: "Acheminement 15–30 j / 60–90 j",
+      copy: "Suivi étape par étape dès l'expédition par le transitaire jusqu'à votre port ou retrait.",
     },
   ],
 };
 
 const SOURCING_ANIM_CSS = `
 .bj-src-swap {
+  will-change: opacity, transform, filter;
   transition:
-    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 260ms ease;
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms ease;
 }
 .bj-src-swap[data-phase="exiting"] {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  filter: blur(4px);
+  transform: translate3d(0, 12px, 0);
+  filter: blur(5px);
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 .bj-src-swap[data-phase="entering"] {
   opacity: 0;
-  transform: translate3d(0, -8px, 0);
-  filter: blur(4px);
+  transform: translate3d(0, -10px, 0);
+  filter: blur(5px);
+  transition: none;
 }
 .bj-src-swap[data-phase="visible"] {
   opacity: 1;
@@ -284,7 +288,7 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
           setPhase("visible");
         });
       });
-    }, 185);
+    }, 250);
   };
 
   const handlePhotoChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -329,8 +333,8 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
 
     const composedDetails = [
       mode === "sourcing"
-        ? `[MODE: SOURCING PERSONNALISÉ · CAUTION 10 000 F CFA]`
-        : `[MODE: LOGISTIQUE / EXPÉDITION DIRECTE]`,
+        ? `[MODE: SOURCING PERSONNALISÉ · CAUTION 15 000 F CFA]`
+        : `[MODE: LOGISTIQUE / EXPÉDITION DIRECTE · 0 F CAUTION]`,
       articleLink.trim() ? `Lien / Référence : ${articleLink.trim()}` : null,
       selectedPlatform ? `Plateforme consultée : ${selectedPlatform}` : null,
       photos.length > 0
@@ -398,8 +402,8 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
 
           <p className="mx-auto max-w-[700px] bj-body-muted text-[16px] sm:text-[17.5px]">
             {mode === "sourcing"
-              ? "Confiez-nous la recherche du fabricant en Chine, la vérification avant départ et la gestion de votre commande — avec une commission fixe de 1 % et une caution de 10 000 F CFA déductible de votre facture finale."
-              : "Vous avez déjà acheté votre marchandise auprès d’un fournisseur chinois ? Faites-la livrer dans notre entrepôt pour le contrôle photo, le groupage et l’expédition vers votre port."}
+              ? "Confiez-nous la recherche d’usine en Chine, le contrôle qualité et la création de marque (OEM/ODM) — avec une caution de 15 000 F CFA déductible de votre commande."
+              : "Vous avez déjà acheté votre marchandise auprès d’un fournisseur chinois ? Faites-la livrer dans notre entrepôt pour le contrôle photo, le groupage et l’expédition (0 F CFA de caution)."}
           </p>
         </div>
 
@@ -451,10 +455,10 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
         </div>
       </div>
 
-      {/* 4 cartes repères : mobile en file horizontale glissable, tablette 2x2, desktop 4 colonnes */}
+      {/* 4 cartes repères : mobile en file horizontale sans barre visible, tablette 2x2, desktop 4 colonnes */}
       <div
         data-phase={phase}
-        className="bj-src-swap flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-5 px-5 pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-4 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
+        className="bj-src-swap bj-no-scrollbar flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-4 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
       >
         {reassurance.map((card, index) => (
           <div
@@ -571,15 +575,18 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
 
                 <div className="space-y-2.5 text-[13px] leading-[1.6] text-noir/72">
                   <p>
-                    Le sourcing personnel nécessite une caution unique de{" "}
-                    <strong className="font-semibold text-noir">10 000 F CFA</strong>.
+                    Une caution de{" "}
+                    <strong className="font-semibold text-noir">15 000 F CFA</strong> est demandée
+                    uniquement pour une recherche sur mesure.
                   </p>
                   <p>
-                    Cette somme garantit le sérieux de votre demande et sera intégralement
-                    déduite de votre facture finale.
+                    Elle est <strong className="font-medium text-noir">100 % déduite</strong> de
+                    votre commande si vous achetez, ou{" "}
+                    <strong className="font-medium text-noir">remboursée</strong> si BJ BUSINESS ne
+                    trouve pas le produit selon vos critères écrits.
                   </p>
-                  <p className="font-medium text-noir underline underline-offset-4 decoration-noir/25">
-                    Non remboursable en cas d’annulation.
+                  <p className="text-[12.5px] text-noir/60">
+                    Non remboursée si vous annulez après le lancement de la recherche.
                   </p>
                 </div>
               </div>
@@ -597,14 +604,14 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
                 <p className="text-[13px] leading-[1.6] text-noir/72">
                   Vous achetez directement auprès d&apos;un fournisseur en Chine ? Faites livrer
                   vos cartons à notre entrepôt :{" "}
-                  <strong className="font-semibold text-noir">aucune caution de recherche</strong>{" "}
-                  n&apos;est demandée.
+                  <strong className="font-semibold text-noir">0 F CFA de caution</strong> de
+                  recherche.
                 </p>
 
                 <ul className="space-y-1.5 pt-2 border-t border-noir/10 text-[12.5px] text-noir/70">
                   <li>• Réception et pesée vérifiée à l&apos;entrepôt</li>
                   <li>• Reportage photo avant embarquement</li>
-                  <li>• Fret maritime (30–44 j) ou aérien (5–8 j)</li>
+                  <li>• Aérien 15–30 j · Maritime 60–90 j (indicatifs)</li>
                 </ul>
               </div>
             )}
@@ -913,8 +920,8 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
                 </button>
                 <p className="text-center font-mono text-[11px] uppercase tracking-[0.08em] text-noir/50">
                   {mode === "sourcing"
-                    ? "Caution 10 000 F CFA déductible · Commission fixe 1 % sur la commande"
-                    : "Aucune caution de recherche · Pesée et devis fret avant départ"}
+                    ? "Caution 15 000 F CFA (déduite si achat) · Règlement finalisé sur WhatsApp"
+                    : "0 F CFA caution de recherche · Pesée et tarif communiqués avant départ"}
                 </p>
               </div>
             </form>
@@ -934,7 +941,7 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
               Comment avance votre dossier après l&apos;envoi ?
             </h2>
             <p className="bj-body-muted text-[14.5px]">
-              Chaque étape est suivie et validée avec vous avant tout engagement final.
+              Chaque étape est validée par contrat en ligne puis suivie jusqu&apos;à réception.
             </p>
           </div>
           <button
@@ -946,7 +953,7 @@ export function CustomSourcingSection({ onOpenContact }: CustomSourcingSectionPr
           </button>
         </div>
 
-        <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-5 px-5 pb-2 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+        <div className="bj-no-scrollbar flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
           {afterSteps.map((step) => (
             <div
               key={`${mode}-${step.num}`}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
-import { SecondaryPageShell, type SecondaryFilterOption } from "@/components/layout/SecondaryPageShell";
+import { SecondaryPageShell } from "@/components/layout/SecondaryPageShell";
 import { Footer } from "@/components/layout/Footer";
 import { OrbitHero } from "@/components/sections/OrbitHero";
 import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
@@ -16,11 +16,14 @@ import { ContactPage } from "@/components/sections/ContactPage";
 import { MarketplaceWipPage } from "@/components/sections/MarketplaceWipPage";
 import { TestimonialSubmitPage } from "@/components/sections/TestimonialSubmitPage";
 import { PrivacyLegalPage } from "@/components/sections/PrivacyLegalPage";
+import { TermsGatePage } from "@/components/sections/TermsGatePage";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
 import { fetchTestimonials, type TestimonialRecord } from "@/services/api";
 
-const PROMISE_FILTERS: SecondaryFilterOption[] = [
+const TERMS_SESSION_KEY = "bj_terms_accepted_2026_12";
+
+const PROMISE_FILTERS: Array<{ id: PromisePillarId; label: string }> = [
   { id: "tout", label: "Tout" },
   { id: "trouver", label: "01 · Trouver" },
   { id: "verifier", label: "02 · Vérifier" },
@@ -28,6 +31,14 @@ const PROMISE_FILTERS: SecondaryFilterOption[] = [
 ];
 
 export function App() {
+  const [termsAccepted, setTermsAccepted] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return window.sessionStorage.getItem(TERMS_SESSION_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const {
     activePage,
     activeNavId,
@@ -68,6 +79,25 @@ export function App() {
     setJustPublishedName(created.name);
     navigateToSection("temoignages", "accueil");
   };
+
+  const handleAcceptTerms = () => {
+    try {
+      window.sessionStorage.setItem(TERMS_SESSION_KEY, "1");
+    } catch {
+      // ignore storage errors in private mode
+    }
+    setTermsAccepted(true);
+    window.scrollTo(0, 0);
+  };
+
+  if (!termsAccepted) {
+    return (
+      <div className="bj-page min-h-screen">
+        <SmoothCursor />
+        <TermsGatePage onAccepted={handleAcceptTerms} />
+      </div>
+    );
+  }
 
   return (
     <div className="bj-page min-h-screen">
@@ -142,9 +172,6 @@ export function App() {
                   },
                 ]
           }
-          filters={PROMISE_FILTERS}
-          activeFilterId={promiseFilter}
-          onSelectFilter={(id) => setPromiseFilter(id as PromisePillarId)}
         >
           <PromiseSection
             activeFilter={promiseFilter}

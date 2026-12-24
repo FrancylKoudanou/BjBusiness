@@ -17,12 +17,13 @@ const INITIAL_FORM: QuotePayload = {
 };
 
 const CATEGORY_OPTIONS: TSelectData[] = [
-  { id: "equipements", value: "Équipements & Machines", label: "Équipements & Machines", description: "Atelier, BTP, agroalimentaire", icon: "01" },
-  { id: "materiaux", value: "Matériaux & Quincaillerie", label: "Matériaux & Quincaillerie", description: "Outillage, construction", icon: "02" },
-  { id: "solaire", value: "Électronique & Énergie solaire", label: "Électronique & Solaire", description: "Panneaux, onduleurs, tech", icon: "03" },
-  { id: "textile", value: "Textile & Accessoires", label: "Textile & Accessoires", description: "Vêtements, maroquinerie", icon: "04" },
-  { id: "emballage", value: "Emballages & Consommables", label: "Emballages & Pro", description: "Sachets, boîtes, étiquettes", icon: "05" },
-  { id: "autre", value: "Autre produit sur mesure", label: "Autre produit sur mesure", description: "Sur photo ou cahier des charges", icon: "06" },
+  { id: "musique", value: "Instruments de Musique & Sono", label: "Instruments de Musique & Sono", description: "Guitares, claviers, studio, sonorisation", icon: "01" },
+  { id: "electronique", value: "Électronique & High-Tech", label: "Électronique & High-Tech", description: "Smartphones, audio, informatique, domotique", icon: "02" },
+  { id: "mode", value: "Mode, Vêtements & Accessoires", label: "Mode, Vêtements & Accessoires", description: "Prêt-à-porter, chaussures, sacs, bijoux", icon: "03" },
+  { id: "maison", value: "Électroménager & Maison", label: "Électroménager & Maison", description: "Petit électroménager, cuisine, éclairage", icon: "04" },
+  { id: "beaute", value: "Beauté, Cosmétiques & Bien-être", label: "Beauté, Cosmétiques & Bien-être", description: "Soins capillaires, maquillage, appareils", icon: "05" },
+  { id: "equipements", value: "Équipements Pro, Machines & Agriculture", label: "Équipements Pro & Machines", description: "Machines, outillage, énergie solaire", icon: "06" },
+  { id: "oem", value: "Création de marque (OEM / ODM)", label: "Création de marque (OEM / ODM)", description: "Logo, packaging ou fabrication sur mesure", icon: "07" },
 ];
 
 const CHINA_HUB_OPTIONS: TSelectData[] = [
@@ -35,11 +36,11 @@ const CHINA_HUB_OPTIONS: TSelectData[] = [
 ];
 
 const DESTINATION_OPTIONS: TSelectData[] = [
-  { id: "tg", value: "Togo (Port de Lomé)", label: "Togo (Port de Lomé)", description: "Marit. 32–38 j · Aér. 5–7 j", icon: "TG" },
-  { id: "ci", value: "Côte d'Ivoire (Port d'Abidjan)", label: "Côte d'Ivoire (Abidjan)", description: "Marit. 34–40 j · Aér. 6–8 j", icon: "CI" },
-  { id: "sn", value: "Sénégal (Port de Dakar)", label: "Sénégal (Port de Dakar)", description: "Marit. 30–36 j · Aér. 5–7 j", icon: "SN" },
-  { id: "bj", value: "Bénin (Port de Cotonou)", label: "Bénin (Port de Cotonou)", description: "Marit. 33–39 j · Aér. 5–7 j", icon: "BJ" },
-  { id: "cm", value: "Cameroun (Port de Douala)", label: "Cameroun (Port de Douala)", description: "Marit. 36–44 j · Aér. 6–8 j", icon: "CM" },
+  { id: "bj", value: "Bénin (Port de Cotonou)", label: "Bénin (Cotonou / Abomey-Calavi)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "BJ" },
+  { id: "tg", value: "Togo (Port de Lomé)", label: "Togo (Port de Lomé)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "TG" },
+  { id: "ci", value: "Côte d'Ivoire (Port d'Abidjan)", label: "Côte d'Ivoire (Abidjan)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "CI" },
+  { id: "sn", value: "Sénégal (Port de Dakar)", label: "Sénégal (Port de Dakar)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "SN" },
+  { id: "cm", value: "Cameroun (Port de Douala)", label: "Cameroun (Port de Douala)", description: "Aérien 15–30 j · Marit. 60–90 j", icon: "CM" },
   { id: "other", value: "Autre pays d'Afrique", label: "Autre pays d'Afrique", description: "Selon destination finale", icon: "AF" },
 ];
 
@@ -79,16 +80,16 @@ export function QuoteSection() {
           </h1>
 
           <p className="bj-body-muted">
-            Indiquez le produit souhaité et votre destination. Nos équipes analysent le besoin pour
-            vous proposer un prix d’usine transparent (commission fixe de 1 % par article), un
-            délai réaliste et l’option de transport adaptée — ou organisez simplement l’expédition
-            d’un lot déjà acheté en Chine.
+            Indiquez le produit souhaité et votre destination. Nos équipes vous proposent un prix
+            d’usine clair avec notre barème dégressif (10 000 FCFA forfait, puis 8 %, 5 % ou 3 %
+            selon le montant), un délai indicatif (15–30 j aérien, 60–90 j maritime) ou l’envoi
+            direct d’un lot déjà acheté en transit seul (0 FCFA de caution).
           </p>
 
           <div className="pt-2 space-y-4">
             <DieCutSticker
               glyph="customs"
-              label="DEVIS STRUCTURÉ · 1 % FIXE"
+              label="DEVIS CLAIR · SANS ENGAGEMENT"
               tone="ivory"
               rotate="-1.5deg"
             />
